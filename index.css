@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-neutral-950 text-neutral-100 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-amber-300 via-yellow-400 to-amber-500 px-5 py-2.5 text-sm font-semibold text-neutral-950 shadow-[0_0_20px_rgba(245,192,80,0.25)] transition-all duration-200 hover:from-amber-200 hover:to-yellow-500 hover:shadow-[0_0_30px_rgba(245,192,80,0.4)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:shadow-none;
+  }
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-amber-400/60 bg-transparent px-5 py-2.5 text-sm font-semibold text-amber-300 transition-all duration-200 hover:bg-amber-400/10 hover:border-amber-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .input-dark {
+    @apply w-full rounded-lg border border-neutral-700 bg-neutral-900 px-3.5 py-2.5 text-sm text-neutral-100 placeholder:text-neutral-500 outline-none transition-colors focus:border-amber-400/70 focus:ring-1 focus:ring-amber-400/40;
+  }
+  .card-dark {
+    @apply rounded-xl border border-neutral-800 bg-neutral-900/70 transition-colors hover:border-amber-400/30;
+  }
+}
