@@ -1,17 +1,10 @@
-export const supabase = {
-  from: () => ({
-    select: () => ({
-      eq: () => ({
-        single: async () => ({ data: null, error: null }),
-      }),
-    }),
-    insert: async () => ({ data: null, error: null }),
-    update: () => ({
-      eq: async () => ({ data: null, error: null }),
-    }),
-    delete: () => ({
-      eq: async () => ({ data: null, error: null }),
-    }),
-  }),
-};
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+export const supabase = createClient(
+  supabaseUrl,
+  supabaseAnonKey
+);
  
