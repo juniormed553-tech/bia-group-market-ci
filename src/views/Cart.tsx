@@ -1,8 +1,19 @@
-import { useState } from 'react';
-import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2, Loader2, CheckCircle2, BadgePercent } from 'lucide-react';
-import { useShop } from '@/context/ShopContext';
-import { COMMISSION_RATE, formatFcfa } from '@/lib/types';
-import { supabase } from '@/lib/supabase';
+export const supabase = {
+  from: () => ({
+    select: () => ({
+      eq: () => ({
+        single: async () => ({ data: null, error: null }),
+      }),
+    }),
+    insert: async () => ({ data: null, error: null }),
+    update: () => ({
+      eq: async () => ({ data: null, error: null }),
+    }),
+    delete: () => ({
+      eq: async () => ({ data: null, error: null }),
+    }),
+  }),
+};
 
 interface CartProps {
   onBack: () => void;
